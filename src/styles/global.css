@@ -609,3 +609,7 @@ picture { display: contents; }
 .mast--home .mast__mark { padding-top: 0; }
 @media (max-width: 860px) { .mast__top { height: 44px; } .mast--home .mast__plate { padding-top: 2px; } }
 @media (min-width: 861px) { .mast--home .mast__plate { padding-top: 14px; } }
+/* thick rule under the logo: half the width, centred */
+.mast--home .mast__plate { border-bottom: 0; position: relative; padding-bottom: calc(12px + var(--rule-heavy)); }
+.mast--home .mast__plate::after { content: ''; position: absolute; left: 25%; right: 25%; bottom: 0; height: var(--rule-heavy); background: var(--ink); }
+@media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: calc(8px + var(--rule-heavy)); } }
