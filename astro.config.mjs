@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Update `site` (and public/robots.txt) when the custom domain is connected.
 export default defineConfig({
-  site: 'https://adfontes.surajsawsakade01.workers.dev',
+  site: 'https://adfontes.9xgrowth.workers.dev',
   output: 'static',
   trailingSlash: 'ignore',
   adapter: cloudflare({ imageService: 'passthrough' }),
