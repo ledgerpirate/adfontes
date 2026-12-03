@@ -20,7 +20,7 @@ const loading = eager ? 'eager' : 'lazy';
 const fetchpriority = eager ? 'high' : undefined;
 ---
 {hero.file ? (
-  <Picture src={hero.file} widths={widths} sizes={sizes} formats={['webp']} alt={alt} class={cls} style={style} loading={loading} fetchpriority={fetchpriority} decoding="async" quality={78} />
+  <Picture src={hero.file} widths={widths} sizes={sizes} formats={['webp']} alt={alt} class={cls} style={style} loading={loading} fetchpriority={fetchpriority} decoding="async" quality={68} />
 ) : (
   <img src={sized(hero.src, widths[widths.length - 1])} alt={alt} class={cls} style={style} loading={loading} fetchpriority={fetchpriority} decoding="async" />
 )}

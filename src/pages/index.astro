@@ -35,7 +35,7 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
 
   {lead && (
     <section class="lead" aria-label="Lead story">
-      <Hero class="lead__img" hero={lead.essay.data.hero} widths={[800, 1280, 1920, 2560]} sizes="100vw" alt="" eager />
+      <Hero class="lead__img" hero={lead.essay.data.hero} widths={[640, 1024, 1600, 2048]} sizes="100vw" alt="" eager />
       <div class="wrap lead__in">
         <div class="lead__top">
           <a class="tag" href={`/topics/${lead.essay.data.topic}/`}><span class="glyph">{TOPICS[lead.essay.data.topic].glyph}</span>{TOPICS[lead.essay.data.topic].name}</a>
