@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BookCover from '../../components/BookCover.astro';
 import Card from '../../components/Card.astro';
+import ShareRow from '../../components/ShareRow.astro';
 import { SITE, TOPICS } from '../../consts';
 import { allEssays, allFull, full, readingTime, fmtDate, issueLabel, sized } from '../../lib/content';
 
@@ -51,10 +52,7 @@ const jsonld = {
         <p class="art-head__dek">{d.dek}</p>
         <div class="art-head__line">
           <p class="meta byline"><span>Words by <a href={`/writers/${writer.id}/`}><b>{writer.data.name}</b></a></span> <span>{fmtDate(d.pubDate)} · {mins} min read</span></p>
-          <button class="share" id="share" data-title={d.title} aria-label="Share this essay">
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M10 2.5v11M5.5 7 10 2.5 14.5 7"/><path d="M3.5 11v6h13v-6"/></svg>
-            <span class="share__label">Share</span>
-          </button>
+          <ShareRow title={d.title} url={new URL(`/essays/${essay.id}/`, Astro.site).href} />
         </div>
       </div>
     </header>
@@ -146,13 +144,5 @@ const jsonld = {
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    document.getElementById('share')?.addEventListener('click', async (e) => {
-      const btn = e.currentTarget as HTMLButtonElement;
-      const data = { title: btn.dataset.title, url: location.href };
-      try {
-        if (navigator.share) await navigator.share(data);
-        else { await navigator.clipboard.writeText(location.href); const l = btn.querySelector('.share__label'); if (l) { l.textContent = 'Link copied'; setTimeout(() => (l.textContent = 'Share'), 2200); } }
-      } catch {}
-    });
   </script>
 </Base>

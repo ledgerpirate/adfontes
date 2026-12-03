@@ -1,0 +1,44 @@
+---
+// Share row in the Works in Progress manner: small line icons beside the date, no box.
+// Brand marks come from the open-source simple-icons set.
+import { siWhatsapp, siX } from 'simple-icons';
+interface Props { title: string; url: string }
+const { title, url } = Astro.props;
+const t = encodeURIComponent(title);
+const u = encodeURIComponent(url);
+const links = [
+  { label: 'Share on WhatsApp', href: `https://wa.me/?text=${t}%20${u}`, path: siWhatsapp.path, brand: true },
+  { label: 'Share on X', href: `https://x.com/intent/post?text=${t}&url=${u}`, path: siX.path, brand: true },
+  { label: 'Share by email', href: `mailto:?subject=${t}&body=${u}`, brand: false },
+];
+---
+<div class="share-row" aria-label="Share this essay">
+  {links.map((l) => (
+    <a class="share-row__i" href={l.href} aria-label={l.label} title={l.label}>
+      {l.brand ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.path} fill="currentColor" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5.5" width="18" height="13" /><path d="M3.5 6l8.5 7 8.5-7" /></svg>
+      )}
+    </a>
+  ))}
+  <button class="share-row__i" type="button" id="copy-link" data-url={url} data-title={title} aria-label="Copy link" title="Copy link">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.8 5.8" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4" /></svg>
+    <span class="share-row__tip" role="status" aria-live="polite"></span>
+  </button>
+</div>
+
+<script>
+  const btn = document.getElementById('copy-link') as HTMLButtonElement | null;
+  const tip = btn?.querySelector('.share-row__tip') as HTMLElement | null;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  btn?.addEventListener('click', async () => {
+    const url = btn.dataset.url || location.href;
+    try {
+      // On phones, open the phone's own share sheet; elsewhere copy the link.
+      if (touch && navigator.share) { await navigator.share({ title: btn.dataset.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      if (tip) { tip.textContent = 'Link copied'; btn.classList.add('is-on'); setTimeout(() => { btn.classList.remove('is-on'); tip.textContent = ''; }, 1800); }
+    } catch {}
+  });
+</script>
