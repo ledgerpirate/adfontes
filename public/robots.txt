@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adfontes.ledgerpirate.workers.dev/sitemap-index.xml
+Sitemap: https://adfontes.surajsawsakade01.workers.dev/sitemap-index.xml
