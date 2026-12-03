@@ -602,3 +602,4 @@ picture { display: contents; }
 .lead__source { align-items: center; }
 .lead__credit { font-size: var(--t-xs); letter-spacing: 0; text-transform: none; }
 @media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: 8px; } }
+.mast__top { display: flex; justify-content: space-between; border-bottom: 0; }
