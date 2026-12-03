@@ -24,11 +24,14 @@ import { SITE } from '../consts';
         <li>When we get something wrong, we correct it at the foot of the essay and say what changed and when.</li>
       </ul>
 
-      <h2 id="masthead">Masthead</h2>
-      <dl class="masthead-list">
-        <dt>Editor</dt><dd>To be announced</dd>
-        <dt>Publisher</dt><dd>{SITE.publisher}</dd>
-      </dl>
+      {SITE.masthead.length > 0 && (
+        <>
+          <h2 id="masthead">Masthead</h2>
+          <dl class="masthead-list">
+            {SITE.masthead.map((m) => (<><dt>{m.role}</dt><dd>{m.name}</dd></>))}
+          </dl>
+        </>
+      )}
 
       <h2 id="contact">Write for us</h2>
       <p>We welcome pitches built on a single book. Tell us the book, the edition, and the argument you want to make about it.</p>

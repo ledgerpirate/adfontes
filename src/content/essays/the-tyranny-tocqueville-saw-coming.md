@@ -13,6 +13,10 @@ hero:
   credit: "George Caleb Bingham, The County Election, 1852 / Saint Louis Art Museum"
   licence: "Public domain"
   position: "50% 45%"
+further:
+  - title: "Alexis de Tocqueville: A Life"
+    author: "Hugh Brogan"
+    note: "Yale University Press, 2006"
 sample: true
 ---
 In 1831 the French government sent two young magistrates, Alexis de Tocqueville and Gustave de Beaumont, to the United States to report on its prisons. They wrote the report. But Tocqueville had a larger subject in mind. He wanted to understand the society that France, and all of Europe, seemed destined to become: one built on the equality of conditions.

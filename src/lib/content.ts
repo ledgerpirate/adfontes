@@ -9,7 +9,8 @@ export async function allEssays(): Promise<Essay[]> {
 }
 
 export async function allBooks(): Promise<Book[]> {
-  return (await getCollection('books')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const key = (t: string) => t.replace(/^(the|a|an)\s+/i, '');
+  return (await getCollection('books')).sort((a, b) => key(a.data.title).localeCompare(key(b.data.title)));
 }
 
 /** Essay with its book, writer and issue resolved. */
@@ -44,4 +45,9 @@ export function issueLabel(n: number): string {
 export function sized(src: string, width: number): string {
   if (src.includes('Special:FilePath')) return src.replace(/width=\d+/, `width=${width}`);
   return src;
+}
+
+/** Topics that have at least one published essay — empty topics are never shown. */
+export async function liveTopics(): Promise<Set<string>> {
+  return new Set((await allEssays()).map((e) => e.data.topic));
 }

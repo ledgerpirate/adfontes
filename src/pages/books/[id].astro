@@ -17,22 +17,21 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Book', name: b.titl
 ---
 <Base title={`${b.title} by ${b.author}`} description={`${b.title} by ${b.author} — the source, the edition we quote, and every AdFontes essay on it.`} jsonld={jsonld}>
   <header class="art-head" style={`--tint:${b.colour}`}>
-    <div class="wrap" style="display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:var(--s5);align-items:end">
-      <BookCover book={book} />
-      <div>
-        <div class="art-head__top" style="margin-bottom:var(--s4)">
-          <a class="tag" href={`/topics/${b.topic}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
-          <span class="meta">On the Bookshelf</span>
-        </div>
-        <h1>{b.title}</h1>
-        <p class="art-head__dek" style="font-style:italic">{b.author}{b.authorDates && `, ${b.authorDates}`}</p>
+    <div class="wrap">
+      <div class="art-head__top">
+        <a class="tag" href={`/topics/${b.topic}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+        <a class="meta" href="/books/"><b>The Bookshelf</b></a>
       </div>
+      <h1>{b.title}</h1>
+      <p class="art-head__dek" style="font-style:italic">{b.author}{b.authorDates && `, ${b.authorDates}`}</p>
     </div>
   </header>
-  <div class="wrap art-grid" style="padding-bottom:var(--s5)">
-    <div class="art-body">
-      <section class="source" style="grid-template-columns:1fr" aria-label="Catalogue card">
-        <div class="source__label"><span class="eyebrow">Catalogue card</span></div>
+
+  <div class="wrap book">
+    <aside class="book__cover"><BookCover book={book} /></aside>
+    <div class="book__main">
+      <section class="source" style="grid-template-columns:1fr;margin-bottom:0" aria-label="Catalogue card">
+        <div class="source__label"><span class="eyebrow">Catalogue card</span><span class="meta">{essays.length} {essays.length === 1 ? 'essay' : 'essays'} on AdFontes</span></div>
         <dl style="margin:0">
           <dt>Author</dt><dd>{b.author}</dd>
           <dt>Written</dt><dd>{b.written}</dd>
@@ -43,20 +42,20 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Book', name: b.titl
           <dt>Period</dt><dd>{b.century}</dd>
         </dl>
       </section>
-      <div class="text-page"><Content /></div>
+      <div class="book__about text-page"><Content /></div>
       {b.quotes.length > 0 && (
-        <div class="prose" style="margin-top:var(--s5)">
+        <div class="prose book__quotes">
           {b.quotes.map((q) => (
-            <blockquote><p>{q.text}</p><p>{b.author}, <em>{b.title}</em>{q.where && ` — ${q.where}`}</p></blockquote>
+            <blockquote><p>{q.text}</p><p>{b.author}, <em>{b.title}</em>{q.where && ` — ${q.where}`}{b.translator && `, tr. ${b.translator}`}</p></blockquote>
           ))}
         </div>
       )}
+      {essays.length > 0 && (
+        <section class="book__essays">
+          <div class="sec-head"><h2>AdFontes on this book</h2></div>
+          <div class={`cards ${essays.length === 1 ? 'cards--1' : ''}`}>{essays.map((i) => <Card item={i} />)}</div>
+        </section>
+      )}
     </div>
   </div>
-  {essays.length > 0 && (
-    <section class="wrap section" style="padding-top:0">
-      <div class="sec-head"><h2>AdFontes on this book</h2></div>
-      <div class="cards cards--3">{essays.map((i) => <Card item={i} />)}</div>
-    </section>
-  )}
 </Base>

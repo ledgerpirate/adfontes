@@ -45,6 +45,8 @@ const essays = defineCollection({
     pubDate: z.coerce.date(),
     hero: image,
     order: z.number().default(99), // position in the issue
+    further: z.array(z.object({ title: z.string(), author: z.string(), note: z.string().optional() })).default([]),
+    corrections: z.array(z.object({ date: z.coerce.date(), text: z.string() })).default([]),
     draft: z.boolean().default(false),
     sample: z.boolean().default(false),
   }),

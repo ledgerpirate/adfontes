@@ -1,13 +1,15 @@
 ---
 import { getEntry } from 'astro:content';
 import { SITE, TOPICS, NAV_SECONDARY, CURRENT_ISSUE } from '../consts';
-import { issueLabel } from '../lib/content';
+import { issueLabel, liveTopics } from '../lib/content';
 const issue = await getEntry('issues', CURRENT_ISSUE);
 const label = issue ? `${issueLabel(issue.data.number)}` : '';
+const live = await liveTopics();
+const topics = Object.entries(TOPICS).filter(([k]) => live.has(k));
 ---
 <div class="announce" id="announce" hidden>
   <div class="wrap">
-    <p>{label} · {issue?.data.month} is out — <a href={`/issues/${CURRENT_ISSUE}/`}>six essays on six founding texts</a></p>
+    <p>{label}<span class="announce__long"> · {issue?.data.month}</span> is out — <a href={`/issues/${CURRENT_ISSUE}/`}><span class="announce__long">six essays on six founding texts</span><span class="announce__short">read it now</span></a></p>
     <button class="announce__x" id="announce-x" aria-label="Dismiss">×</button>
   </div>
 </div>
@@ -23,7 +25,7 @@ const label = issue ? `${issueLabel(issue.data.number)}` : '';
         <a class="hdr__search" href="/search/" aria-label="Search">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
         </a>
-        <a class="btn" href="/newsletter/">Reading List</a>
+        {SITE.newsletterAction && <a class="btn" href="/newsletter/">Reading List</a>}
       </div>
     </div>
     <nav class="hdr__row2" aria-label="Sections">
@@ -31,7 +33,7 @@ const label = issue ? `${issueLabel(issue.data.number)}` : '';
         <div class="hdr__topics">
           <button id="topics-btn" aria-expanded="false" aria-controls="topics-drop">Topics</button>
           <div class="hdr__drop" id="topics-drop" hidden>
-            {Object.entries(TOPICS).map(([k, t]) => (
+            {topics.map(([k, t]) => (
               <a href={`/topics/${k}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
             ))}
           </div>
@@ -52,11 +54,11 @@ const label = issue ? `${issueLabel(issue.data.number)}` : '';
     <div class="sheet__top">
       <button class="sheet__close" id="menu-close"><span>×</span>Close</button>
       <a class="hdr__mark" style="opacity:1;transform:none;pointer-events:auto" href="/">{SITE.wordmark}</a>
-      <a class="btn btn--light" href="/newsletter/">Reading List</a>
+      {SITE.newsletterAction ? <a class="btn btn--light" href="/newsletter/">Reading List</a> : <span></span>}
     </div>
     <div class="sheet__grid">
       <div>
-        <h2>The magazine</h2>
+        <p class="sheet__h">The magazine</p>
         <div class="sheet__big">
           <a href={`/issues/${CURRENT_ISSUE}/`}>{label}</a>
           <a href="/books/">The Bookshelf</a>
@@ -66,18 +68,18 @@ const label = issue ? `${issueLabel(issue.data.number)}` : '';
         </div>
       </div>
       <div>
-        <h2>Topics</h2>
+        <p class="sheet__h">Topics</p>
         <div class="sheet__list">
-          {Object.entries(TOPICS).map(([k, t]) => (
+          {topics.map(([k, t]) => (
             <a href={`/topics/${k}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
           ))}
         </div>
       </div>
       <div>
-        <h2>About</h2>
+        <p class="sheet__h">About</p>
         <div class="sheet__list">
           <a href="/about/">About &amp; masthead</a>
-          <a href="/newsletter/">The Reading List</a>
+          {SITE.newsletterAction && <a href="/newsletter/">The Reading List</a>}
           <a href="/colophon/">Colophon</a>
         </div>
       </div>

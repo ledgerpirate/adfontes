@@ -13,6 +13,10 @@ hero:
   credit: "Lomas Rishi cave, Barabar Hills, 3rd century BCE / Photo Dharma"
   licence: "CC BY 2.0"
   position: "50% 55%"
+further:
+  - title: "King, Governance, and Law in Ancient India: Kauṭilya's Arthaśāstra"
+    author: "Patrick Olivelle"
+    note: "A modern annotated translation, Oxford University Press, 2013"
 sample: true
 ---
 For most of modern history the *Arthashastra* was a rumour. Later writers quoted it and named its author, Kautilya, but the text itself was thought lost. Then, in 1905, a librarian in Mysore named R. Shamasastry identified a palm-leaf manuscript of it. His English translation, published in 1915, gave the world back the most detailed manual of government to survive from ancient India.

@@ -1,5 +1,7 @@
 ---
 import { SITE, TOPICS, CURRENT_ISSUE } from '../consts';
+import { liveTopics } from '../lib/content';
+const live = await liveTopics();
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
@@ -10,7 +12,7 @@ const year = new Date().getFullYear();
         <p class="ftr__tag">{SITE.tagline} Essays from the books that matter.</p>
       </div>
       <div>
-        <h2>Magazine</h2>
+        <p class="ftr__h">Magazine</p>
         <ul>
           <li><a href={`/issues/${CURRENT_ISSUE}/`}>Current issue</a></li>
           <li><a href="/issues/">Past issues</a></li>
@@ -19,24 +21,24 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h2>Topics</h2>
+        <p class="ftr__h">Topics</p>
         <ul>
-          {Object.entries(TOPICS).map(([k, t]) => <li><a href={`/topics/${k}/`}>{t.name}</a></li>)}
+          {Object.entries(TOPICS).filter(([k]) => live.has(k)).map(([k, t]) => <li><a href={`/topics/${k}/`}>{t.name}</a></li>)}
         </ul>
       </div>
       <div>
-        <h2>About</h2>
+        <p class="ftr__h">About</p>
         <ul>
           <li><a href="/about/">About us</a></li>
-          <li><a href="/about/#masthead">Masthead</a></li>
+          {SITE.masthead.length > 0 && <li><a href="/about/#masthead">Masthead</a></li>}
           <li><a href="/about/#standards">Standards &amp; corrections</a></li>
           <li><a href="/colophon/">Colophon</a></li>
         </ul>
       </div>
       <div>
-        <h2>Read with us</h2>
+        <p class="ftr__h">Read with us</p>
         <ul>
-          <li><a href="/newsletter/">The Reading List</a></li>
+          {SITE.newsletterAction && <li><a href="/newsletter/">The Reading List</a></li>}
           <li><a href="/rss.xml">RSS feed</a></li>
           {SITE.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
         </ul>

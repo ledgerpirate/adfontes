@@ -11,6 +11,8 @@ export const SITE = {
   // While empty, the site never shows a fake form — it links to /newsletter instead.
   newsletterAction: '',
   social: [] as { label: string; href: string }[],
+  // Editorial team shown on /about. Leave empty to hide the masthead list.
+  masthead: [] as { role: string; name: string }[],
 };
 
 export const CURRENT_ISSUE = 'issue-01';

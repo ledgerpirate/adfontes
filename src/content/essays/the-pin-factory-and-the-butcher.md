@@ -13,6 +13,10 @@ hero:
   credit: "Joseph Wright of Derby, An Iron Forge, 1772 / Tate"
   licence: "Public domain"
   position: "50% 50%"
+further:
+  - title: "Adam Smith: What He Thought, and Why It Matters"
+    author: "Jesse Norman"
+    note: "Allen Lane, 2018"
 sample: true
 ---
 Adam Smith's book begins not with markets or money but with a workshop. In its first chapter he describes the making of pins. One man working alone, he says, could perhaps make one pin a day, and certainly not twenty. Divide the work into some eighteen distinct operations — drawing the wire, straightening it, cutting it, pointing it, grinding the head — and ten workers can make upwards of forty-eight thousand pins in a day.

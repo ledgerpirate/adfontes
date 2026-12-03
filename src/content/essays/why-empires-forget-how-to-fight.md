@@ -13,6 +13,10 @@ hero:
   credit: "Thomas Cole, The Course of Empire: Destruction, 1836 / New-York Historical Society"
   licence: "Public domain"
   position: "50% 40%"
+further:
+  - title: "Ibn Khaldun: An Intellectual Biography"
+    author: "Robert Irwin"
+    note: "Princeton University Press, 2018"
 sample: true
 ---
 In 1375, tired of court politics, a scholar who had served at several North African courts withdrew to a fortress on the edge of the Algerian plateau. He meant to write a history of the Arabs and Berbers. What he wrote first was an introduction to that history — the *Muqaddimah* — and it turned out to be the more important book.

@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { TOPICS, type TopicKey } from '../../consts';
-import { allFull } from '../../lib/content';
-export function getStaticPaths() {
-  return Object.keys(TOPICS).map((topic) => ({ params: { topic } }));
+import { allFull, liveTopics } from '../../lib/content';
+export async function getStaticPaths() {
+  const live = await liveTopics();
+  return Object.keys(TOPICS).filter((t) => live.has(t)).map((topic) => ({ params: { topic } }));
 }
 const key = Astro.params.topic as TopicKey;
 const t = TOPICS[key];

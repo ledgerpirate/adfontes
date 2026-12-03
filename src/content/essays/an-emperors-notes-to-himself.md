@@ -13,6 +13,10 @@ hero:
   credit: "Equestrian statue of Marcus Aurelius, Rome / Merulana"
   licence: "CC BY-SA 4.0"
   position: "50% 30%"
+further:
+  - title: "The Inner Citadel: The Meditations of Marcus Aurelius"
+    author: "Pierre Hadot"
+    note: "Harvard University Press, 1998"
 sample: true
 ---
 The book we call the *Meditations* had no title its author gave it. The manuscripts call it *Ta eis heauton* — "to himself". It is a notebook, written in Greek by the most powerful man in the Mediterranean world, largely while he was on campaign along the Danube in the 170s. He was not writing for us. He was talking himself into being better than he was.
