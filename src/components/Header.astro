@@ -2,19 +2,23 @@
 import { getEntry } from 'astro:content';
 import { SITE, TOPICS, NAV_SECONDARY, CURRENT_ISSUE } from '../consts';
 import { issueLabel, liveTopics } from '../lib/content';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
 const issue = await getEntry('issues', CURRENT_ISSUE);
 const label = issue ? `${issueLabel(issue.data.number)}` : '';
 const live = await liveTopics();
 const topics = Object.entries(TOPICS).filter(([k]) => live.has(k));
 ---
+{!home && (
 <div class="announce" id="announce" hidden>
   <div class="wrap">
     <p>{label}<span class="announce__long"> · {issue?.data.month}</span> is out — <a href={`/issues/${CURRENT_ISSUE}/`}><span class="announce__long">six essays on six founding texts</span><span class="announce__short">read it now</span></a></p>
     <button class="announce__x" id="announce-x" aria-label="Dismiss">×</button>
   </div>
 </div>
+)}
 
-<header class="hdr" id="hdr">
+<header class={`hdr ${home ? 'hdr--home' : ''}`} id="hdr">
   <div class="wrap">
     <div class="hdr__row1">
       <button class="hdr__menu" id="menu-open" aria-expanded="false" aria-controls="sheet">
@@ -120,6 +124,7 @@ const topics = Object.entries(TOPICS).filter(([k]) => live.has(k));
     if (on) ($('menu-close') as HTMLElement)?.focus(); else open?.focus();
   };
   open?.addEventListener('click', () => setSheet(true));
+  document.querySelectorAll('[data-menu-open]').forEach((b) => b.addEventListener('click', () => setSheet(true)));
   $('menu-close')?.addEventListener('click', () => setSheet(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setSheet(false); closeTopics(); } });
 </script>

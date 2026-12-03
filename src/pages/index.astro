@@ -25,11 +25,23 @@ const essaysOn = (bookId: string) => items.filter((i) => i.book.id === bookId);
 const story = (i: Full) => `/essays/${i.essay.id}/`;
 ---
 <Base bodyClass="is-home">
-  <section class="wrap mast" id="mast" aria-label="Masthead">
-    <div class="mast__plate">
-      <p class="mast__ear mast__ear--l">{SITE.tagline}<br />Essays from the books that matter.</p>
-      <h1 class="mast__mark"><a href="/">{SITE.wordmark}</a></h1>
-      <p class="mast__ear mast__ear--r"><span>{today}</span><a href={`/issues/${CURRENT_ISSUE}/`}><b>{issueLabel(issue.data.number)}</b> · {issue.data.theme}</a></p>
+  <section class="mast mast--home" id="mast" aria-label="Masthead">
+    <div class="wrap">
+      <div class="mast__top">
+        <button class="hdr__menu" data-menu-open aria-controls="sheet"><span class="hdr__burger"><span></span></span><span class="hdr__menu-label">Menu</span></button>
+        <a class="mast__issue" href={`/issues/${CURRENT_ISSUE}/`}>{issueLabel(issue.data.number)}</a>
+        <a class="hdr__search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a>
+      </div>
+      <div class="mast__plate">
+
+        <h1 class="mast__mark"><a href="/">{SITE.wordmark}</a></h1>
+
+      </div>
+      <nav class="mast__nav" aria-label="Sections">
+        {topicEntries.map(([k, t]) => <a href={`/topics/${k}/`}>{t.name}</a>)}
+        <span class="mast__nav-sep" aria-hidden="true"></span>
+        <a href="/books/">Bookshelf</a><a href="/issues/">Issues</a><a href="/archive/">Archive</a><a href="/about/">About</a>
+      </nav>
     </div>
   </section>
 
@@ -37,14 +49,19 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
     <section class="lead" aria-label="Lead story">
       <Hero class="lead__img" hero={lead.essay.data.hero} widths={[640, 1024, 1600, 2048]} sizes="100vw" alt="" eager />
       <div class="wrap lead__in">
-        <div class="lead__top">
-          <a class="tag" href={`/topics/${lead.essay.data.topic}/`}><span class="glyph">{TOPICS[lead.essay.data.topic].glyph}</span>{TOPICS[lead.essay.data.topic].name}</a>
-        </div>
+        <p class="lead__kicker"><a href={`/topics/${lead.essay.data.topic}/`}>{TOPICS[lead.essay.data.topic].name}</a></p>
         <div>
           <h2><a href={story(lead)}>{lead.essay.data.title}</a></h2>
           <p class="lead__by">{lead.writer.data.name}</p>
+          <div class="lead__bottom">
           <p class="lead__dek">{lead.essay.data.dek}</p>
-          <p class="lead__on">On <i>{lead.book.data.title}</i> by {lead.book.data.author} · <a class="more" href={story(lead)} style="color:var(--on-dark)">Read the essay</a></p>
+          <div class="lead__source">
+            <a class="lead__cover" href={`/books/${lead.book.id}/`} aria-hidden="true" tabindex="-1"><BookCover book={lead.book} /></a>
+            <div>
+              <p class="lead__on"><a href={`/books/${lead.book.id}/`}><i>{lead.book.data.title}</i></a><br />{lead.book.data.author}{lead.book.data.translator && `, tr. ${lead.book.data.translator}`}</p>
+            </div>
+          </div>
+          </div>
         </div>
         <p class="lead__credit">{lead.essay.data.hero.credit} / {lead.essay.data.hero.licence}</p>
       </div>
