@@ -11,7 +11,7 @@ const items = (await allFull()).filter((i) => i.writer.id === writer.id);
 ---
 <Base title={writer.data.name} description={writer.data.bio}>
   <header class="wrap phead">
-    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">{writer.data.role}</p>
+    <p class="eyebrow kicker">{writer.data.role}</p>
     <h1>{writer.data.name}</h1>
     <p>{writer.data.bio}</p>
   </header>

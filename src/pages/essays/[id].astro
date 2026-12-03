@@ -94,7 +94,7 @@ const jsonld = {
 
         {d.further.length > 0 && (
           <section class="further" aria-label="Further reading">
-            <p class="eyebrow" style="color:var(--rubric)">Further reading</p>
+            <p class="eyebrow kicker kicker--flush">Further reading</p>
             <ul>
               {d.further.map((f) => <li><i>{f.title}</i> — {f.author}{f.note && <span class="meta">. {f.note}</span>}</li>)}
             </ul>
@@ -108,7 +108,7 @@ const jsonld = {
       </div>
       <aside class="art-aside">
         <nav class="sticky-note series" aria-label={`${issueLabel(issue.data.number)} contents`}>
-          <p class="eyebrow" style="color:var(--rubric)">{issueLabel(issue.data.number)} · {issue.data.theme}</p>
+          <p class="eyebrow kicker kicker--flush">{issueLabel(issue.data.number)} · {issue.data.theme}</p>
           <ol>
             {inIssue.map((i) => (
               <li aria-current={i.essay.id === essay.id ? 'page' : undefined}>

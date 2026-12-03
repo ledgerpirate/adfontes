@@ -22,7 +22,7 @@ const items = (await allFull()).filter((i) => i.issue.id === issue.id).sort((a, 
   <section class="wrap section">
     <div class="art-grid" style="padding:0;grid-template-columns:1fr minmax(0,var(--measure)) 1fr">
       <div class="art-body text-page">
-        <p class="eyebrow" style="color:var(--rubric)">From the editors</p>
+        <p class="eyebrow kicker kicker--flush">From the editors</p>
         <p style="font-family:var(--f-head);font-size:1.5rem;line-height:1.4">{issue.data.note}</p>
       </div>
     </div>
