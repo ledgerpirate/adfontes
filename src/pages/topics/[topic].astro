@@ -19,7 +19,7 @@ const items = (await allFull()).filter((i) => i.essay.data.topic === key);
   </header>
   <section class="wrap section">
     {items.length ? (
-      <div class="cards cards--3">{items.map((i) => <Card item={i} />)}</div>
+      <div class={`cards ${items.length === 1 ? 'cards--1' : items.length >= 3 ? 'cards--3' : ''}`}>{items.map((i) => <Card item={i} />)}</div>
     ) : (
       <p class="meta" style="font-size:1rem">No essays in {t.name} yet. The first is on its way — <a href="/newsletter/"><b>get the Reading List</b></a> to hear when it lands.</p>
     )}
