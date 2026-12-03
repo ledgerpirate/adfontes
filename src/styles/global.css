@@ -315,8 +315,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .art-head h1 { font-size: var(--t-h1); max-width: 17ch; letter-spacing: -0.02em; }
 .art-head__dek { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); line-height: 1.45; max-width: 40rem; margin-top: var(--s4); color: var(--ink-2); font-family: var(--f-head); }
 .art-head__line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
-.share { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 650; display: inline-flex; gap: 6px; align-items: center; }
-.share:hover { color: var(--rubric); }
+.share { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 650; letter-spacing: .02em; display: inline-flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px 0 12px; border: 1px solid var(--ink); background: transparent; transition: background .15s, color .15s; }
+.share svg { width: 16px; height: 16px; flex: none; }
+.share:hover { background: var(--ink); color: var(--paper); }
+.art-head__line { align-items: center; }
 
 .art-hero { margin: 0; }
 .art-hero img { width: 100%; height: min(72vh, 760px); object-fit: cover; background: var(--paper-2); }
@@ -505,3 +507,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mast + .lead { margin-top: 24px; }
 .announce__short { display: none; }
 @media (max-width: 600px) { .announce__long { display: none; } .announce__short { display: inline; } }
+@media (max-width: 600px) {
+  .art-head__line { flex-wrap: nowrap; }
+  .art-head__line .meta { min-width: 0; }
+  .share { width: 40px; height: 40px; padding: 0; justify-content: center; flex: none; }
+  .share__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+.byline span { white-space: nowrap; }
+.byline span + span::before { content: '· '; }
+@media (max-width: 600px) { .byline { line-height: 1.6; } }
+@media (max-width: 600px) { .byline span { display: block; } .byline span + span::before { content: none; } }
