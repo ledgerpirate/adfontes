@@ -1,0 +1,123 @@
+---
+import { getEntry } from 'astro:content';
+import { SITE, TOPICS, NAV_SECONDARY, CURRENT_ISSUE } from '../consts';
+import { issueLabel } from '../lib/content';
+const issue = await getEntry('issues', CURRENT_ISSUE);
+const label = issue ? `${issueLabel(issue.data.number)}` : '';
+---
+<div class="announce" id="announce" hidden>
+  <div class="wrap">
+    <p>{label} · {issue?.data.month} is out — <a href={`/issues/${CURRENT_ISSUE}/`}>six essays on six founding texts</a></p>
+    <button class="announce__x" id="announce-x" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr__row1">
+      <button class="hdr__menu" id="menu-open" aria-expanded="false" aria-controls="sheet">
+        <span class="hdr__burger"><span></span></span><span class="hdr__menu-label">Menu</span>
+      </button>
+      <a class="hdr__mark" href="/" aria-label={`${SITE.name} — home`}>{SITE.wordmark}</a>
+      <div class="hdr__actions">
+        <a class="hdr__search" href="/search/" aria-label="Search">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+        </a>
+        <a class="btn" href="/newsletter/">Reading List</a>
+      </div>
+    </div>
+    <nav class="hdr__row2" aria-label="Sections">
+      <div class="hdr__left">
+        <div class="hdr__topics">
+          <button id="topics-btn" aria-expanded="false" aria-controls="topics-drop">Topics</button>
+          <div class="hdr__drop" id="topics-drop" hidden>
+            {Object.entries(TOPICS).map(([k, t]) => (
+              <a href={`/topics/${k}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+            ))}
+          </div>
+        </div>
+        <a href={`/issues/${CURRENT_ISSUE}/`}>{label}</a>
+        <span class="hdr__date">{issue?.data.month}</span>
+      </div>
+      <div class="hdr__right">
+        {NAV_SECONDARY.map((n) => <a href={n.href}>{n.label}</a>)}
+      </div>
+    </nav>
+  </div>
+  <div class="progress" id="progress" hidden></div>
+</header>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap">
+    <div class="sheet__top">
+      <button class="sheet__close" id="menu-close"><span>×</span>Close</button>
+      <a class="hdr__mark" style="opacity:1;transform:none;pointer-events:auto" href="/">{SITE.wordmark}</a>
+      <a class="btn btn--light" href="/newsletter/">Reading List</a>
+    </div>
+    <div class="sheet__grid">
+      <div>
+        <h2>The magazine</h2>
+        <div class="sheet__big">
+          <a href={`/issues/${CURRENT_ISSUE}/`}>{label}</a>
+          <a href="/books/">The Bookshelf</a>
+          <a href="/issues/">All issues</a>
+          <a href="/archive/">Archive</a>
+          <a href="/search/">Search</a>
+        </div>
+      </div>
+      <div>
+        <h2>Topics</h2>
+        <div class="sheet__list">
+          {Object.entries(TOPICS).map(([k, t]) => (
+            <a href={`/topics/${k}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h2>About</h2>
+        <div class="sheet__list">
+          <a href="/about/">About &amp; masthead</a>
+          <a href="/newsletter/">The Reading List</a>
+          <a href="/colophon/">Colophon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = (id: string) => document.getElementById(id);
+  // announcement bar (remembered per browser)
+  const bar = $('announce');
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('af-announce') === '1'; } catch {}
+  if (bar && !dismissed) bar.hidden = false;
+  $('announce-x')?.addEventListener('click', () => {
+    if (bar) bar.hidden = true;
+    try { localStorage.setItem('af-announce', '1'); } catch {}
+  });
+
+  // topics dropdown
+  const tb = $('topics-btn'), td = $('topics-drop');
+  const closeTopics = () => { if (td && tb) { td.hidden = true; tb.setAttribute('aria-expanded', 'false'); } };
+  tb?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!td) return;
+    td.hidden = !td.hidden;
+    tb.setAttribute('aria-expanded', String(!td.hidden));
+  });
+  document.addEventListener('click', (e) => { if (td && !td.contains(e.target as Node)) closeTopics(); });
+
+  // full-screen menu
+  const sheet = $('sheet'), open = $('menu-open');
+  const setSheet = (on: boolean) => {
+    if (!sheet) return;
+    sheet.hidden = !on;
+    document.body.style.overflow = on ? 'hidden' : '';
+    open?.setAttribute('aria-expanded', String(on));
+    if (on) ($('menu-close') as HTMLElement)?.focus(); else open?.focus();
+  };
+  open?.addEventListener('click', () => setSheet(true));
+  $('menu-close')?.addEventListener('click', () => setSheet(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setSheet(false); closeTopics(); } });
+</script>

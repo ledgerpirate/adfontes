@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { issueLabel } from '../../lib/content';
+const issues = (await getCollection('issues')).sort((a, b) => b.data.number - a.data.number);
+---
+<Base title="Issues" description="Every issue of AdFontes.">
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">Issues</p>
+    <h1>One theme. A handful of books. Every month.</h1>
+  </header>
+  <section class="wrap section">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)">
+      {issues.map((i) => (
+        <a class="issue-card" href={`/issues/${i.id}/`} style={`background:${i.data.colour};position:static;min-height:420px`}>
+          <div><p class="eyebrow">{i.data.month}</p><div class="issue-card__no">{String(i.data.number).padStart(2, '0')}</div></div>
+          <div><p class="eyebrow">{issueLabel(i.data.number)}</p><h3 style="margin-top:8px">{i.data.theme}</h3></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

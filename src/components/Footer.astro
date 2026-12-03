@@ -1,0 +1,53 @@
+---
+import { SITE, TOPICS, CURRENT_ISSUE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <div class="ftr__mark">{SITE.wordmark}</div>
+        <p class="ftr__tag">{SITE.tagline} Essays from the books that matter.</p>
+      </div>
+      <div>
+        <h2>Magazine</h2>
+        <ul>
+          <li><a href={`/issues/${CURRENT_ISSUE}/`}>Current issue</a></li>
+          <li><a href="/issues/">Past issues</a></li>
+          <li><a href="/books/">The Bookshelf</a></li>
+          <li><a href="/archive/">Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Topics</h2>
+        <ul>
+          {Object.entries(TOPICS).map(([k, t]) => <li><a href={`/topics/${k}/`}>{t.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/about/#masthead">Masthead</a></li>
+          <li><a href="/about/#standards">Standards &amp; corrections</a></li>
+          <li><a href="/colophon/">Colophon</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Read with us</h2>
+        <ul>
+          <li><a href="/newsletter/">The Reading List</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+          {SITE.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <div style="display:flex;gap:14px;align-items:center">
+        <span class="seal" aria-hidden="true">AF</span>
+        <span>© {year} {SITE.publisher}. All rights reserved.</span>
+      </div>
+      <span>Every essay begins with a book.</span>
+    </div>
+  </div>
+</footer>

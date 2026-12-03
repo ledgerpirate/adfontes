@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { allFull } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getCollection('writers')).map((writer) => ({ params: { id: writer.id }, props: { writer } }));
+}
+const { writer } = Astro.props;
+const items = (await allFull()).filter((i) => i.writer.id === writer.id);
+---
+<Base title={writer.data.name} description={writer.data.bio}>
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">{writer.data.role}</p>
+    <h1>{writer.data.name}</h1>
+    <p>{writer.data.bio}</p>
+  </header>
+  <section class="wrap section">
+    <div class="cards cards--3">{items.map((i) => <Card item={i} />)}</div>
+  </section>
+</Base>

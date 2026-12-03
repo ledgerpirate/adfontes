@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE } from '../consts';
+---
+<Base title="The Reading List" description="The AdFontes Reading List — the books behind each issue, once a month.">
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">The Reading List</p>
+    <h1>Read the books with us.</h1>
+    <p>Once a month: the books behind the new issue, why we chose them, the translations and editions worth owning, and three books to read next.</p>
+  </header>
+  <section class="wrap section">
+    <div class="text-page">
+      {SITE.newsletterAction ? (
+        <Newsletter />
+      ) : (
+        <p class="meta" style="font-size:1rem">Sign-ups open with our next issue. Until then, follow new essays through our <a href="/rss.xml"><b>RSS feed</b></a>.</p>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import { TOPICS } from '../../consts';
+import { allBooks } from '../../lib/content';
+const books = await allBooks();
+const used = [...new Set(books.map((b) => b.data.topic))];
+---
+<Base title="The Bookshelf" description="Every book AdFontes has written about, in one place.">
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">The Bookshelf</p>
+    <h1>Every book we have read for you.</h1>
+    <p>Each AdFontes essay begins with one book. Here they all are — with the edition we quoted from and everything we have written about them.</p>
+  </header>
+  <section class="wrap section">
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button aria-pressed="true" data-f="all">All · {books.length}</button>
+      {used.map((k) => <button aria-pressed="false" data-f={k}>{TOPICS[k].name}</button>)}
+    </div>
+    <div class="shelf" id="shelf">
+      {books.map((b) => (
+        <div class="shelf__item" data-topic={b.data.topic}>
+          <a href={`/books/${b.id}/`}>
+            <BookCover book={b} />
+            <h3>{b.data.title}</h3>
+          </a>
+          <p>{b.data.author}</p>
+          <p class="meta" style="font-style:normal;margin-top:6px">{b.data.century} · {b.data.region}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <script>
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const items = [...document.querySelectorAll<HTMLElement>('#shelf .shelf__item')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((i) => (i.hidden = b.dataset.f !== 'all' && i.dataset.topic !== b.dataset.f));
+    }));
+  </script>
+</Base>

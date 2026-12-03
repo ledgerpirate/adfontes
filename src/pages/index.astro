@@ -1,0 +1,191 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import BookCover from '../components/BookCover.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE, TOPICS, CURRENT_ISSUE } from '../consts';
+import { allFull, allBooks, sized, issueLabel, type Full } from '../lib/content';
+
+const items = await allFull();
+const books = await allBooks();
+const issue = (await getEntry('issues', CURRENT_ISSUE))!;
+
+// Each story appears once on the page.
+const [lead, big, s1, s2, ...rest] = items;
+const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+
+const quotes = books.flatMap((b) => b.data.quotes.map((q) => ({ ...q, book: b })));
+const topicCounts = Object.fromEntries(Object.keys(TOPICS).map((k) => [k, items.filter((i) => i.essay.data.topic === k).length]));
+const essaysOn = (bookId: string) => items.filter((i) => i.book.id === bookId);
+
+const story = (i: Full) => `/essays/${i.essay.id}/`;
+---
+<Base bodyClass="is-home">
+  <section class="wrap mast" id="mast" aria-label="Masthead">
+    <h1 class="sr-only">{SITE.name}</h1>
+    <svg viewBox="0 0 1000 214" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <text x="0" y="207" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="262">{SITE.wordmark}</text>
+    </svg>
+    <div class="mast__line">
+      <span class="tagline">{SITE.tagline} Essays from the books that matter.</span>
+      <span class="meta">{today} · <a href={`/issues/${CURRENT_ISSUE}/`}><b>{issueLabel(issue.data.number)}</b></a></span>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="lead" aria-label="Lead story" style="margin-top:24px">
+      <img class="lead__img" src={sized(lead.essay.data.hero.src, 2200)} alt="" style={`object-position:${lead.essay.data.hero.position ?? '50% 50%'}`} />
+      <div class="wrap lead__in">
+        <div class="lead__top">
+          <a class="tag" href={`/topics/${lead.essay.data.topic}/`}><span class="glyph">{TOPICS[lead.essay.data.topic].glyph}</span>{TOPICS[lead.essay.data.topic].name}</a>
+          <span class="lead__credit">{lead.essay.data.hero.credit}</span>
+        </div>
+        <div>
+          <h2><a href={story(lead)}>{lead.essay.data.title}</a></h2>
+          <p class="lead__by">{lead.writer.data.name}</p>
+          <p class="lead__dek">{lead.essay.data.dek}</p>
+          <p class="lead__on">On <i>{lead.book.data.title}</i> by {lead.book.data.author} · <a class="more" href={story(lead)} style="color:var(--on-dark)">Read the essay</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="grid3">
+      {big && (
+        <article class="story story--big">
+          <a href={story(big)}>
+            <h3>{big.essay.data.title}</h3>
+            <p class="story__by">{big.writer.data.name}</p>
+            <div class="story__img"><img src={sized(big.essay.data.hero.src, 1400)} alt={big.essay.data.hero.alt} loading="lazy" style={`object-position:${big.essay.data.hero.position ?? '50% 50%'}`} /></div>
+          </a>
+          <p class="story__dek">{big.essay.data.dek}</p>
+        </article>
+      )}
+      <div class="stack">
+        {[s1, s2].filter(Boolean).map((i) => (
+          <article class="story">
+            <a href={story(i)}>
+              <h3>{i.essay.data.title}</h3>
+              <p class="story__by">{i.writer.data.name}</p>
+              <div class="story__img"><img src={sized(i.essay.data.hero.src, 800)} alt={i.essay.data.hero.alt} loading="lazy" style={`object-position:${i.essay.data.hero.position ?? '50% 50%'}`} /></div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <aside class="nl-tile" aria-label="The Reading List">
+        <p class="eyebrow">Free, every month</p>
+        <h3>The AdFontes Reading List</h3>
+        <p>The books behind each issue, why we chose them, and the editions worth owning — in your inbox once a month.</p>
+        <Newsletter variant="button" light />
+      </aside>
+    </div>
+  </section>
+
+  {quotes.length > 0 && (
+    <section class="quotes" aria-label="From the books">
+      <div class="wrap">
+        <p class="eyebrow" style="color:var(--on-dark-muted);margin-bottom:var(--s4)">From the books</p>
+        <div id="q-slides">
+          {quotes.map((q, i) => (
+            <figure class="quotes__slide" hidden={i !== 0} style="margin:0">
+              <blockquote>{q.text}</blockquote>
+              <cite>{q.book.data.author}, <a href={`/books/${q.book.id}/`}><i>{q.book.data.title}</i></a>{q.book.data.translator && ` — tr. ${q.book.data.translator}`}</cite>
+            </figure>
+          ))}
+        </div>
+        <div class="quotes__nav" id="q-nav">
+          {quotes.map((_, i) => <button aria-label={`Quote ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="sec-head"><h2>This month's books</h2><a class="more" href="/books/">The Bookshelf</a></div>
+    <div class="split">
+      <div class="issue-card" style={`background:${issue.data.colour}`}>
+        <div>
+          <p class="eyebrow">{issue.data.month}</p>
+          <div class="issue-card__no">{String(issue.data.number).padStart(2, '0')}</div>
+        </div>
+        <div style="display:grid;gap:16px">
+          <h3>{issue.data.theme}</h3>
+          <p>{issue.data.note}</p>
+          <a class="btn btn--light" style="justify-self:start" href={`/issues/${CURRENT_ISSUE}/`}>Read the issue</a>
+        </div>
+      </div>
+      <div class="shelf-list">
+        {books.map((b) => (
+          <div class="shelf-row">
+            <a href={`/books/${b.id}/`} tabindex="-1" aria-hidden="true"><BookCover book={b} /></a>
+            <div>
+              <a href={`/books/${b.id}/`}><h3>{b.data.title}</h3></a>
+              <p class="shelf-row__by">{b.data.author}{b.data.authorDates && `, ${b.data.authorDates}`}</p>
+              <div class="shelf-row__meta meta">
+                <span>{b.data.language} · {b.data.written}</span>
+                {essaysOn(b.id).map((e) => <a href={story(e)}><b>Essay: {e.essay.data.title} →</b></a>)}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {rest.length > 0 && (
+    <section class="wrap section" style="padding-top:0">
+      <div class="sec-head"><h2>Also in {issueLabel(issue.data.number)}</h2><a class="more" href={`/issues/${CURRENT_ISSUE}/`}>Contents</a></div>
+      <div class={`cards ${rest.length >= 3 ? 'cards--3' : ''}`}>
+        {rest.map((i) => <Card item={i} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="sec-head"><h2>Browse by topic</h2><a class="more" href="/archive/">All essays</a></div>
+    <div class="topics">
+      {Object.entries(TOPICS).map(([k, t]) => (
+        <a class="topic-tile" href={`/topics/${k}/`}>
+          <div class="topic-tile__top"><span class="glyph">{t.glyph}</span><span class="count">{topicCounts[k] ? `${topicCounts[k]} ${topicCounts[k] === 1 ? 'essay' : 'essays'}` : 'Coming soon'}</span></div>
+          <div><h3>{t.name}</h3><p style="margin-top:6px">{t.blurb}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" aria-label="Newsletter">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">A subscriber's benefit</p>
+        <h2>Read the books with us.</h2>
+      </div>
+      <div style="display:grid;gap:20px">
+        <p>Every subscriber gets the AdFontes Reading List: the books behind each issue, the translations we trust, and what to read next.</p>
+        <Newsletter />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Small wordmark appears in the header once the big masthead scrolls away.
+    const mast = document.getElementById('mast');
+    if (mast && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => document.body.classList.toggle('mast-gone', !e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }).observe(mast);
+    } else document.body.classList.add('mast-gone');
+
+    // Quote strip rotates every 7s; dots jump.
+    const slides = [...document.querySelectorAll<HTMLElement>('#q-slides > figure')];
+    const dots = [...document.querySelectorAll<HTMLButtonElement>('#q-nav button')];
+    let cur = 0, timer: number | undefined;
+    const show = (n: number) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== cur));
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
+    };
+    const start = () => { if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => show(cur + 1), 7000); };
+    dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); show(i); start(); }));
+    start();
+  </script>
+</Base>

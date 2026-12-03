@@ -1,0 +1,15 @@
+---
+// Real form only when an endpoint is configured; otherwise a link — never a fake form.
+import { SITE } from '../consts';
+interface Props { variant?: 'form' | 'button'; light?: boolean }
+const { variant = 'form', light = false } = Astro.props;
+---
+{SITE.newsletterAction && variant === 'form' ? (
+  <form class="nl-form" method="post" action={SITE.newsletterAction} target="_blank">
+    <label class="sr-only" for="nl-email">Email address</label>
+    <input id="nl-email" type="email" name="email" placeholder="Your email address" required autocomplete="email" />
+    <button class="btn" type="submit">Get the list</button>
+  </form>
+) : (
+  <a class={`btn ${light ? 'btn--light' : ''}`} href="/newsletter/">Get the Reading List</a>
+)}

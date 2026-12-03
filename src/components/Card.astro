@@ -1,0 +1,27 @@
+---
+// Boxed card (Works in Progress pattern): image, headline, byline, dek, "On: book", topic tag.
+import { TOPICS } from '../consts';
+import { sized, type Full } from '../lib/content';
+interface Props { item: Full; image?: boolean }
+const { item, image = true } = Astro.props;
+const { essay, book, writer } = item;
+const t = TOPICS[essay.data.topic];
+const href = `/essays/${essay.id}/`;
+---
+<article class="card">
+  {image && (
+    <a href={href} class="card__img" tabindex="-1" aria-hidden="true">
+      <img src={sized(essay.data.hero.src, 900)} alt="" loading="lazy" style={`object-position:${essay.data.hero.position ?? '50% 50%'}`} />
+    </a>
+  )}
+  <div class="card__body">
+    <a href={href}><h3>{essay.data.title}</h3></a>
+    <p class="meta">Words by <b>{writer.data.name}</b></p>
+    <p class="card__dek">{essay.data.dek}</p>
+    <p class="card__on">On <i>{book.data.title}</i>, {book.data.author}</p>
+  </div>
+  <div class="card__foot">
+    <a class="tag" href={`/topics/${essay.data.topic}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+    <a class="more" href={href}>Read</a>
+  </div>
+</article>

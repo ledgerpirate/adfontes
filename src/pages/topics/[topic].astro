@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { TOPICS, type TopicKey } from '../../consts';
+import { allFull } from '../../lib/content';
+export function getStaticPaths() {
+  return Object.keys(TOPICS).map((topic) => ({ params: { topic } }));
+}
+const key = Astro.params.topic as TopicKey;
+const t = TOPICS[key];
+const items = (await allFull()).filter((i) => i.essay.data.topic === key);
+---
+<Base title={t.name} description={t.blurb}>
+  <header class="wrap phead">
+    <span class="glyph">{t.glyph}</span>
+    <h1>{t.name}</h1>
+    <p>{t.blurb}</p>
+  </header>
+  <section class="wrap section">
+    {items.length ? (
+      <div class="cards cards--3">{items.map((i) => <Card item={i} />)}</div>
+    ) : (
+      <p class="meta" style="font-size:1rem">No essays in {t.name} yet. The first is on its way — <a href="/newsletter/"><b>get the Reading List</b></a> to hear when it lands.</p>
+    )}
+  </section>
+</Base>

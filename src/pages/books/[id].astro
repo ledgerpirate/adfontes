@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import Card from '../../components/Card.astro';
+import { TOPICS } from '../../consts';
+import { allBooks, allFull } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await allBooks()).map((book) => ({ params: { id: book.id }, props: { book } }));
+}
+const { book } = Astro.props;
+const b = book.data;
+const { Content } = await render(book);
+const essays = (await allFull()).filter((i) => i.book.id === book.id);
+const t = TOPICS[b.topic];
+const jsonld = { '@context': 'https://schema.org', '@type': 'Book', name: b.title, author: { '@type': 'Person', name: b.author }, inLanguage: b.language, ...(b.translator ? { translator: { '@type': 'Person', name: b.translator } } : {}) };
+---
+<Base title={`${b.title} by ${b.author}`} description={`${b.title} by ${b.author} — the source, the edition we quote, and every AdFontes essay on it.`} jsonld={jsonld}>
+  <header class="art-head" style={`--tint:${b.colour}`}>
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:var(--s5);align-items:end">
+      <BookCover book={book} />
+      <div>
+        <div class="art-head__top" style="margin-bottom:var(--s4)">
+          <a class="tag" href={`/topics/${b.topic}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+          <span class="meta">On the Bookshelf</span>
+        </div>
+        <h1>{b.title}</h1>
+        <p class="art-head__dek" style="font-style:italic">{b.author}{b.authorDates && `, ${b.authorDates}`}</p>
+      </div>
+    </div>
+  </header>
+  <div class="wrap art-grid" style="padding-bottom:var(--s5)">
+    <div class="art-body">
+      <section class="source" style="grid-template-columns:1fr" aria-label="Catalogue card">
+        <div class="source__label"><span class="eyebrow">Catalogue card</span></div>
+        <dl style="margin:0">
+          <dt>Author</dt><dd>{b.author}</dd>
+          <dt>Written</dt><dd>{b.written}</dd>
+          <dt>Language</dt><dd>{b.language}</dd>
+          {b.translator && (<><dt>Translator</dt><dd>{b.translator}</dd></>)}
+          <dt>Edition</dt><dd>{b.edition}</dd>
+          <dt>Region</dt><dd>{b.region}</dd>
+          <dt>Period</dt><dd>{b.century}</dd>
+        </dl>
+      </section>
+      <div class="text-page"><Content /></div>
+      {b.quotes.length > 0 && (
+        <div class="prose" style="margin-top:var(--s5)">
+          {b.quotes.map((q) => (
+            <blockquote><p>{q.text}</p><p>{b.author}, <em>{b.title}</em>{q.where && ` — ${q.where}`}</p></blockquote>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+  {essays.length > 0 && (
+    <section class="wrap section" style="padding-top:0">
+      <div class="sec-head"><h2>AdFontes on this book</h2></div>
+      <div class="cards cards--3">{essays.map((i) => <Card item={i} />)}</div>
+    </section>
+  )}
+</Base>

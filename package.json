@@ -1,0 +1,37 @@
+{
+  "name": "adfontes",
+  "version": "1.0.0",
+  "description": "AdFontes — essays from the books that matter",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ledgerpirate/adfontes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ledgerpirate/adfontes/issues"
+  },
+  "homepage": "https://github.com/ledgerpirate/adfontes#readme",
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  },
+  "type": "module"
+}

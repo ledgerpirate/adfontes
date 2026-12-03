@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+const colours = [['Paper', '#F5F0E7'], ['Paper 2', '#EDE6D9'], ['Ink', '#161412'], ['Rubric red', '#9B1C1C'], ['Muted', '#6B655C'], ['Rule', '#D9D1C3']];
+---
+<Base title="Design kit" noindex>
+  <header class="wrap phead"><p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">Internal</p><h1>AdFontes design kit</h1><p>Tokens live in src/styles/global.css. This page is not indexed.</p></header>
+  <section class="wrap section">
+    <div class="sec-head"><h2>Colour</h2></div>
+    <div class="kit-swatch">{colours.map(([n, c]) => <div><span style={`background:${c}`}></span><p>{n}<br />{c}</p></div>)}</div>
+  </section>
+  <section class="wrap section">
+    <div class="sec-head"><h2>Type</h2></div>
+    <p style="font-family:var(--f-mark);font-size:4rem;line-height:1">ADFONTES 01</p>
+    <h1 style="font-size:var(--t-h1);margin-top:24px">Headline — Newsreader</h1>
+    <p class="prose" style="margin-top:16px;max-width:var(--measure)">Body text is Source Serif 4 at 20px with a 1.6 line height, set to a 640px measure.</p>
+    <p class="meta" style="margin-top:16px">Words by <b>The Editors</b> · 1 December 2026 · 4 min read</p>
+    <p style="margin-top:16px;display:flex;gap:12px"><span class="tag">Tag</span><a class="btn" href="#">Button</a><a class="btn btn--ghost" href="#">Ghost</a></p>
+  </section>
+</Base>

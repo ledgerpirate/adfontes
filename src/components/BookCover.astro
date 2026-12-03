@@ -1,0 +1,21 @@
+---
+// A typographic cover in the house style. If a licensed cover image exists, it is shown instead.
+import type { Book } from '../lib/content';
+interface Props { book: Book; class?: string }
+const { book, class: cls = '' } = Astro.props;
+const d = book.data;
+---
+<div class={`cover ${cls}`} style={`--c:${d.colour};--k:${d.ink}`} role="img" aria-label={`${d.title} by ${d.author}`}>
+  {d.cover ? (
+    <img src={d.cover} alt="" loading="lazy" />
+  ) : (
+    <>
+      <span class="cover__author">{d.author}</span>
+      <span>
+        <span class="cover__rule" style="display:block;margin-bottom:8%"></span>
+        <span class="cover__title" style="display:block">{d.title}</span>
+      </span>
+      <span class="cover__seal">ADFONTES</span>
+    </>
+  )}
+</div>

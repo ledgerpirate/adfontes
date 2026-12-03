@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+<Base title="About" description={SITE.description}>
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">About AdFontes</p>
+    <h1>Back to the sources.</h1>
+    <p>{SITE.description}</p>
+  </header>
+  <section class="wrap section">
+    <div class="text-page">
+      <p><i>Ad fontes</i> — "to the sources" — was the watchword of the Renaissance scholars who went back past centuries of commentary to read the original texts for themselves. We have borrowed their motto and their method.</p>
+      <p>Every AdFontes essay starts with a single book: a treatise, a novel, a history, a scripture, a memoir. We name the edition we read, quote it accurately, and then argue with it — about what it meant, what it gets right, and what it still has to say.</p>
+
+      <h2 id="how">How we choose books</h2>
+      <p>We look for books that founded a way of thinking, books that are quoted far more than they are read, and new books that deserve to become either. Each monthly issue gathers a handful of them around one theme.</p>
+
+      <h2 id="standards">Standards &amp; corrections</h2>
+      <ul>
+        <li>Every quotation is checked against a named edition, which we print in the Source card at the top of each essay.</li>
+        <li>Translations are credited. Where we translate ourselves, we say so.</li>
+        <li>Every image carries a credit and its licence.</li>
+        <li>When we get something wrong, we correct it at the foot of the essay and say what changed and when.</li>
+      </ul>
+
+      <h2 id="masthead">Masthead</h2>
+      <dl class="masthead-list">
+        <dt>Editor</dt><dd>To be announced</dd>
+        <dt>Publisher</dt><dd>{SITE.publisher}</dd>
+      </dl>
+
+      <h2 id="contact">Write for us</h2>
+      <p>We welcome pitches built on a single book. Tell us the book, the edition, and the argument you want to make about it.</p>
+    </div>
+  </section>
+</Base>

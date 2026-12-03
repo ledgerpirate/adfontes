@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import { allFull, issueLabel } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getCollection('issues')).map((issue) => ({ params: { id: issue.id }, props: { issue } }));
+}
+const { issue } = Astro.props;
+const items = (await allFull()).filter((i) => i.issue.id === issue.id).sort((a, b) => a.essay.data.order - b.essay.data.order);
+---
+<Base title={`${issueLabel(issue.data.number)} · ${issue.data.month}`} description={issue.data.note}>
+  <header style={`background:${issue.data.colour};color:var(--on-dark)`}>
+    <div class="wrap" style="display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:end;padding-block:var(--s6)">
+      <div class="issue-card__no" style="font-size:clamp(7rem,4rem + 10vw,14rem)">{String(issue.data.number).padStart(2, '0')}</div>
+      <div>
+        <p class="eyebrow" style="opacity:.8">{issueLabel(issue.data.number)} · {issue.data.month}</p>
+        <h1 style="font-size:var(--t-h1);margin-top:10px">{issue.data.theme}</h1>
+      </div>
+    </div>
+  </header>
+  <section class="wrap section">
+    <div class="art-grid" style="padding:0;grid-template-columns:1fr minmax(0,var(--measure)) 1fr">
+      <div class="art-body text-page">
+        <p class="eyebrow" style="color:var(--rubric)">From the editors</p>
+        <p style="font-family:var(--f-head);font-size:1.5rem;line-height:1.4">{issue.data.note}</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="sec-head"><h2>Contents</h2><span class="meta">{items.length} essays</span></div>
+    <ol class="toc" style="list-style:none;margin:0;padding:0">
+      {items.map((i, n) => (
+        <li class="toc__item">
+          <span class="toc__n">{String(n + 1).padStart(2, '0')}</span>
+          <div>
+            <a href={`/essays/${i.essay.id}/`}><h3>{i.essay.data.title}</h3></a>
+            <p>{i.essay.data.dek}</p>
+            <p class="meta" style="margin-top:10px">On <b>{i.book.data.title}</b>, {i.book.data.author} · Words by {i.writer.data.name}</p>
+          </div>
+          <a href={`/books/${i.book.id}/`} aria-hidden="true" tabindex="-1"><BookCover book={i.book} /></a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

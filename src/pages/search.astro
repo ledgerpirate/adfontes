@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" noindex>
+  <header class="wrap phead">
+    <p class="eyebrow" style="color:var(--rubric);margin-bottom:12px">Search</p>
+    <h1>Find an essay or a book.</h1>
+    <div class="search-box"><label class="sr-only" for="q">Search</label><input id="q" type="search" placeholder="Try “Tocqueville” or “empire”" autocomplete="off" /></div>
+  </header>
+  <section class="wrap section"><div class="rows" id="results"></div><p class="meta" id="status" style="margin-top:16px"></p></section>
+  <script>
+    type Item = { t: string; d: string; b: string; a: string; u: string; k: string };
+    const input = document.getElementById('q') as HTMLInputElement;
+    const out = document.getElementById('results')!;
+    const status = document.getElementById('status')!;
+    let data: Item[] = [];
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      const hits = q ? data.filter((i) => (i.t + ' ' + i.d + ' ' + i.b + ' ' + i.a + ' ' + i.k).toLowerCase().includes(q)) : [];
+      out.innerHTML = hits.map((i) => `<article class="row" style="grid-template-columns:1fr"><a href="${i.u}"><h3>${esc(i.t)}</h3><p class="row__by">on <i>${esc(i.b)}</i>, ${esc(i.a)}</p></a></article>`).join('');
+      status.textContent = q ? `${hits.length} result${hits.length === 1 ? '' : 's'}` : '';
+    };
+    fetch('/search.json').then((r) => r.json()).then((j) => { data = j; const q = new URLSearchParams(location.search).get('q'); if (q) input.value = q; run(); });
+    input.addEventListener('input', run);
+  </script>
+</Base>

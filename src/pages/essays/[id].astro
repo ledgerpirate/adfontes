@@ -1,0 +1,132 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookCover from '../../components/BookCover.astro';
+import Card from '../../components/Card.astro';
+import { SITE, TOPICS } from '../../consts';
+import { allEssays, allFull, full, readingTime, fmtDate, issueLabel, sized } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await allEssays()).map((essay) => ({ params: { id: essay.id }, props: { essay } }));
+}
+const { essay } = Astro.props;
+const { book, writer, issue } = await full(essay);
+const { Content } = await render(essay);
+const d = essay.data;
+const t = TOPICS[d.topic];
+const mins = readingTime(essay.body);
+const related = (await allFull()).filter((i) => i.essay.id !== essay.id && i.issue.id === issue.id).slice(0, 3);
+const b = book.data;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.dek,
+  datePublished: d.pubDate.toISOString(),
+  author: { '@type': 'Organization', name: writer.data.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  image: sized(d.hero.src, 1600),
+  about: { '@type': 'Book', name: b.title, author: { '@type': 'Person', name: b.author } },
+};
+---
+<Base title={d.title} description={d.dek} image={sized(d.hero.src, 1600)} type="article" jsonld={jsonld}>
+  <div class="readbar" id="readbar" aria-hidden="true">
+    <div class="wrap">
+      <div class="readbar__l"><span class="readbar__mark">{SITE.wordmark}</span><span class="readbar__t">{d.title}</span></div>
+      <a class="btn btn--light" href="/newsletter/" tabindex="-1">Reading List</a>
+    </div>
+    <div class="progress" id="rb-progress"></div>
+  </div>
+
+  <article>
+    <header class="art-head" style={`--tint:${b.colour}`}>
+      <div class="wrap">
+        <div class="art-head__top">
+          <a class="tag" href={`/topics/${d.topic}/`}><span class="glyph">{t.glyph}</span>{t.name}</a>
+          <a class="meta" href={`/issues/${issue.id}/`}><b>{issueLabel(issue.data.number)}</b> · {issue.data.month}</a>
+        </div>
+        <h1>{d.title}</h1>
+        <p class="art-head__dek">{d.dek}</p>
+        <div class="art-head__line">
+          <p class="meta">Words by <a href={`/writers/${writer.id}/`}><b>{writer.data.name}</b></a> · {fmtDate(d.pubDate)} · {mins} min read</p>
+          <button class="share" id="share" data-title={d.title}>Share ↗</button>
+        </div>
+      </div>
+    </header>
+
+    <figure class="art-hero">
+      <img src={sized(d.hero.src, 2400)} alt={d.hero.alt} style={`object-position:${d.hero.position ?? '50% 50%'}`} />
+      <figcaption class="wrap">{d.hero.credit} / {d.hero.licence}</figcaption>
+    </figure>
+
+    <div class="wrap art-grid">
+      <div class="art-body">
+        <section class="source" aria-label="The source">
+          <div class="source__label"><span class="eyebrow">The Source</span><a class="more" href={`/books/${book.id}/`}>Book page</a></div>
+          <a href={`/books/${book.id}/`} aria-hidden="true" tabindex="-1"><BookCover book={book} /></a>
+          <div>
+            <h2>{b.title}</h2>
+            <p class="source__author">{b.author}{b.authorDates && ` (${b.authorDates})`}</p>
+            <dl>
+              <dt>Written</dt><dd>{b.written}</dd>
+              <dt>Language</dt><dd>{b.language}</dd>
+              {b.translator && (<><dt>Translator</dt><dd>{b.translator}</dd></>)}
+              <dt>Edition</dt><dd>{b.edition}</dd>
+            </dl>
+          </div>
+        </section>
+
+        <div class="prose" id="prose">
+          <Content />
+        </div>
+        <p aria-hidden="true" style="margin-top:-1.4em;text-align:right"><span class="end-mark"></span></p>
+
+        <div class="bio">
+          <p class="eyebrow">About the writer</p>
+          <p><b><a href={`/writers/${writer.id}/`}>{writer.data.name}</a></b> — {writer.data.bio}</p>
+        </div>
+      </div>
+      <aside class="art-aside">
+        <div class="sticky-note">
+          <p class="eyebrow" style="color:var(--rubric)">This essay is about</p>
+          <a href={`/books/${book.id}/`}><BookCover book={book} /></a>
+          <p><i style="font-family:var(--f-head);font-size:1.1em;color:var(--ink)">{b.title}</i><br />{b.author}</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap section" style="padding-top:0">
+      <div class="sec-head"><h2>More from {issueLabel(issue.data.number)}</h2><a class="more" href={`/issues/${issue.id}/`}>Contents</a></div>
+      <div class="cards cards--3">{related.map((i) => <Card item={i} />)}</div>
+    </section>
+  )}
+
+  <script>
+    const bar = document.getElementById('readbar');
+    const prog = document.getElementById('rb-progress');
+    const prose = document.getElementById('prose');
+    const hero = document.querySelector('.art-hero');
+    const onScroll = () => {
+      if (!bar || !prose || !prog || !hero) return;
+      const past = hero.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('on', past);
+      const r = prose.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
+      prog.style.width = `${p * 100}%`;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    document.getElementById('share')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const data = { title: btn.dataset.title, url: location.href };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(location.href); btn.textContent = 'Link copied'; }
+      } catch {}
+    });
+  </script>
+</Base>
