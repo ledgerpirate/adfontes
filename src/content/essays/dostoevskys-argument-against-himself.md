@@ -9,6 +9,7 @@ order: 6
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_%D0%9E%D0%BF%D1%82%D0%B8%D0%BD%D0%B0_%D0%9F%D1%83%D1%81%D1%82%D1%8B%D0%BD%D1%8C.JPG?width=2000"
+  file: ./img/dostoevskys-argument-against-himself.jpg
   alt: "The white walls and domes of Optina Monastery in Russia"
   credit: "Optina Monastery, Kozelsk / Annlogin"
   licence: "CC BY-SA 3.0"

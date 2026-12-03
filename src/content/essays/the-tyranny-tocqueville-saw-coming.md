@@ -9,6 +9,7 @@ order: 5
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/George_Caleb_Bingham_-_The_County_Election_-_44-2001_-_Saint_Louis_Art_Museum.jpg?width=2000"
+  file: ./img/the-tyranny-tocqueville-saw-coming.jpg
   alt: "George Caleb Bingham's painting of a crowd gathered to vote at a county election"
   credit: "George Caleb Bingham, The County Election, 1852 / Saint Louis Art Museum"
   licence: "Public domain"

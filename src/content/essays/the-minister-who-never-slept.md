@@ -9,6 +9,7 @@ order: 2
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/Lomas_Rishi_entrance.jpg?width=2000"
+  file: ./img/the-minister-who-never-slept.jpg
   alt: "The carved entrance of the Lomas Rishi cave in the Barabar Hills, Bihar"
   credit: "Lomas Rishi cave, Barabar Hills, 3rd century BCE / Photo Dharma"
   licence: "CC BY 2.0"

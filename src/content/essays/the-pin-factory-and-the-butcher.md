@@ -9,6 +9,7 @@ order: 4
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/Joseph_Wright_-_An_Iron_Forge_-_Google_Art_Project.jpg?width=2000"
+  file: ./img/the-pin-factory-and-the-butcher.jpg
   alt: "Joseph Wright of Derby's painting of a family in an iron forge lit by a glowing bar of metal"
   credit: "Joseph Wright of Derby, An Iron Forge, 1772 / Tate"
   licence: "Public domain"

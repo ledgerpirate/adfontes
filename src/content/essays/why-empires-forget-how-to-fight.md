@@ -9,6 +9,7 @@ order: 1
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg?width=2000"
+  file: ./img/why-empires-forget-how-to-fight.jpg
   alt: "Thomas Cole's painting of a classical city being sacked and burned"
   credit: "Thomas Cole, The Course of Empire: Destruction, 1836 / New-York Historical Society"
   licence: "Public domain"

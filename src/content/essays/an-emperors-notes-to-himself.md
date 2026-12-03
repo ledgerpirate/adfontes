@@ -9,6 +9,7 @@ order: 3
 pubDate: 2026-12-01
 hero:
   src: "https://commons.wikimedia.org/wiki/Special:FilePath/Equestrian_statue_of_Marcus_Aurelius_(Rome).jpg?width=2000"
+  file: ./img/an-emperors-notes-to-himself.jpg
   alt: "The bronze equestrian statue of Marcus Aurelius in Rome"
   credit: "Equestrian statue of Marcus Aurelius, Rome / Merulana"
   licence: "CC BY-SA 4.0"
