@@ -603,3 +603,9 @@ picture { display: contents; }
 .lead__credit { font-size: var(--t-xs); letter-spacing: 0; text-transform: none; }
 @media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: 8px; } }
 .mast__top { display: flex; justify-content: space-between; border-bottom: 0; }
+/* tighter space above the logo now the top line has no rule */
+.mast__top { height: 48px; }
+.mast--home .mast__plate { padding-top: 0; }
+.mast--home .mast__mark { padding-top: 0; }
+@media (max-width: 860px) { .mast__top { height: 44px; } .mast--home .mast__plate { padding-top: 2px; } }
+@media (min-width: 861px) { .mast--home .mast__plate { padding-top: 14px; } }
