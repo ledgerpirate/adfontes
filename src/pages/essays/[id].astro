@@ -15,7 +15,8 @@ const { Content } = await render(essay);
 const d = essay.data;
 const t = TOPICS[d.topic];
 const mins = readingTime(essay.body);
-const related = (await allFull()).filter((i) => i.essay.id !== essay.id && i.issue.id === issue.id).slice(0, 3);
+const inIssue = (await allFull()).filter((i) => i.issue.id === issue.id).sort((a, b) => a.essay.data.order - b.essay.data.order);
+const related = inIssue.filter((i) => i.essay.id !== essay.id).slice(0, 3);
 const b = book.data;
 
 const jsonld = {
@@ -88,11 +89,16 @@ const jsonld = {
         </div>
       </div>
       <aside class="art-aside">
-        <div class="sticky-note">
-          <p class="eyebrow" style="color:var(--rubric)">This essay is about</p>
-          <a href={`/books/${book.id}/`}><BookCover book={book} /></a>
-          <p><i style="font-family:var(--f-head);font-size:1.1em;color:var(--ink)">{b.title}</i><br />{b.author}</p>
-        </div>
+        <nav class="sticky-note series" aria-label={`${issueLabel(issue.data.number)} contents`}>
+          <p class="eyebrow" style="color:var(--rubric)">{issueLabel(issue.data.number)} · {issue.data.theme}</p>
+          <ol>
+            {inIssue.map((i) => (
+              <li aria-current={i.essay.id === essay.id ? 'page' : undefined}>
+                <a href={`/essays/${i.essay.id}/`}>{i.essay.data.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </aside>
     </div>
   </article>
