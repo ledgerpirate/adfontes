@@ -35,8 +35,8 @@ This is Stoicism as practice rather than theory. The Stoics held that what lies 
 
 ## Power without illusion
 
-<aside class="pull">A man who could have anything keeps reminding himself that almost nothing is worth wanting.</aside>
-
 What gives the *Meditations* its force is the gap between the writer and his circumstances. Marcus warns himself against becoming "Caesarified", against being dyed in the purple. He dwells on how quickly the famous are forgotten, how many emperors before him lived and ruled and vanished. Power, for him, is not a reward but a post he has been assigned, to be held honestly until he is relieved of it.
+
+<aside class="pull">A man who could have anything keeps reminding himself that almost nothing is worth wanting.</aside>
 
 It would be easy to turn this into self-help, and the book is now sold that way. But read in full, the *Meditations* is harder and sadder than its quotations. It is the record of a man struggling daily, and often failing, to live up to a philosophy he believed completely. That struggle, more than any single maxim, is what it has to teach.

@@ -35,8 +35,8 @@ This line is often read as a celebration of selfishness. It is closer to an obse
 
 ## What the slogans leave out
 
-<aside class="pull">The man remembered as the prophet of the market spent pages warning about merchants.</aside>
-
 The phrase "invisible hand" appears only once in the whole book, in a passage about domestic investment. Far more space goes to the ways business can work against the public. Smith warns that people of the same trade seldom meet together without the conversation ending in a conspiracy against the public. He worries about the mental cost of repetitive work, and he wants public schooling to counter it. The same division of labour that makes the nation rich, he fears, can leave the individual worker stunted.
+
+<aside class="pull">The man remembered as the prophet of the market spent pages warning about merchants.</aside>
 
 Smith was also a moral philosopher. His earlier book, *The Theory of Moral Sentiments*, is about sympathy and conscience. *The Wealth of Nations* does not abandon that concern; it assumes it. The market he describes works within law, custom and a public that can recognise a rigged game. Read whole, the book is less a hymn to self-interest than a careful account of when it serves the common good — and when it does not.

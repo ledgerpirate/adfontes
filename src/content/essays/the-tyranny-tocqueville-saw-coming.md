@@ -35,8 +35,8 @@ This was not a complaint about censorship. Americans could print what they liked
 
 ## The cure he found
 
-<aside class="pull">The antidote to an all-powerful majority, Tocqueville thought, was a thousand small ones.</aside>
-
 What saved America, in his view, was its habit of association. Americans formed societies for everything — to build roads, found schools, run newspapers, oppose drink. These voluntary groups taught citizens to act together without waiting for the state, and gave individuals a place to stand that was neither alone nor swallowed by the mass. Local government did the same: it made freedom a daily practice instead of an abstraction.
+
+<aside class="pull">The antidote to an all-powerful majority, Tocqueville thought, was a thousand small ones.</aside>
 
 The second volume adds a darker vision. Tocqueville imagined a new kind of despotism, mild and orderly, in which a vast tutelary power looks after citizens' comfort and spares them the trouble of thinking. People would not be oppressed; they would be gently managed. Nearly two centuries later, that passage still reads less like history than like a question addressed to the present.

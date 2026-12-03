@@ -31,9 +31,9 @@ Then he recites a poem he has composed: "The Grand Inquisitor". Christ returns t
 
 ## The answer that is not an argument
 
-<aside class="pull">Dostoevsky did not try to out-argue Ivan. He tried to out-live him, on the page.</aside>
-
 Dostoevsky knew how strong he had made the case. In a letter of 1879 he described the next part of the novel, the life and teachings of the elder Zossima, as his answer to it. That answer is not a rebuttal. It is a portrait: of a monk who teaches that each person is responsible for all, that love must be active and particular, and that the first step is honesty with oneself.
+
+<aside class="pull">Dostoevsky did not try to out-argue Ivan. He tried to out-live him, on the page.</aside>
 
 > Above all, don't lie to yourself.
 >
