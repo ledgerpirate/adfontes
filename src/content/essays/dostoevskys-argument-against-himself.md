@@ -12,7 +12,7 @@ hero:
   alt: "The white walls and domes of Optina Monastery in Russia"
   credit: "Optina Monastery, Kozelsk / Annlogin"
   licence: "CC BY-SA 3.0"
-  position: "50% 60%"
+  position: "50% 20%"
 sample: true
 ---
 In the summer of 1878, grieving the death of his three-year-old son Alyosha, Fyodor Dostoevsky travelled with the young philosopher Vladimir Solovyov to Optina, a monastery famous for its elders. He met the elder Ambrose there. Within months he was writing the novel that would be his last, and he gave its gentlest character his dead son's name.
