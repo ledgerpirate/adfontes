@@ -4,7 +4,7 @@ Magazine of essays, each built on one book. Astro (static) + Cloudflare Workers 
 
 ## Commands
 - `npm run dev` — local dev
-- `npm run build` — must pass before every commit
+- `npm run build` — runs `scripts/og.mjs` (share cards → public/og/) then `astro build`; must pass before every commit
 - Deploy: push to `main`; Cloudflare Workers Builds runs `npm run build` + `npx wrangler deploy`.
 
 ## Layout
@@ -14,6 +14,11 @@ Magazine of essays, each built on one book. Astro (static) + Cloudflare Workers 
 - `src/data/issues.json`, `src/data/writers.json`
 - `src/styles/global.css` — all design tokens + components (one file)
 - `src/pages/` — home, essays/[id], books/, books/[id], topics/[topic], issues/, issues/[id], writers/[id], archive, about, colophon, newsletter, search (+search.json), rss.xml, 404, kit (noindex)
+
+## Images
+- Essay hero: frontmatter `hero.src` = original URL; `hero.file` = our copy in `src/content/essays/img/`.
+- `.github/workflows/fetch-images.yml` runs `scripts/fetch-images.mjs` whenever essays change: it downloads any hero without `file`, adds `file:` and commits. Astro then builds WebP sizes (`imageService: 'compile'`).
+- All essay images render through `src/components/Hero.astro`.
 
 ## Rules
 - Pages stay pre-rendered (`output: 'static'`).

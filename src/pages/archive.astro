@@ -1,4 +1,5 @@
 ---
+import Hero from '../components/Hero.astro';
 import Base from '../layouts/Base.astro';
 import { allFull, fmtDate, sized } from '../lib/content';
 const items = await allFull();
@@ -17,7 +18,7 @@ const items = await allFull();
             <h3>{i.essay.data.title}</h3>
             <p class="row__by">{i.writer.data.name} · on <i>{i.book.data.title}</i></p>
           </a>
-          <a class="row__img" href={`/essays/${i.essay.id}/`} tabindex="-1" aria-hidden="true"><img src={sized(i.essay.data.hero.src, 600)} alt="" loading="lazy" style={`object-position:${i.essay.data.hero.position ?? '50% 50%'}`} /></a>
+          <a class="row__img" href={`/essays/${i.essay.id}/`} tabindex="-1" aria-hidden="true"><Hero hero={i.essay.data.hero} widths={[240, 400]} sizes="200px" alt="" /></a>
         </article>
       ))}
     </div>

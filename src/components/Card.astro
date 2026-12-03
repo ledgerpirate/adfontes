@@ -1,4 +1,5 @@
 ---
+import Hero from './Hero.astro';
 // Boxed card (Works in Progress pattern): image, headline, byline, dek, "On: book", topic tag.
 import { TOPICS } from '../consts';
 import { sized, type Full } from '../lib/content';
@@ -11,7 +12,7 @@ const href = `/essays/${essay.id}/`;
 <article class="card">
   {image && (
     <a href={href} class="card__img" tabindex="-1" aria-hidden="true">
-      <img src={sized(essay.data.hero.src, 900)} alt="" loading="lazy" style={`object-position:${essay.data.hero.position ?? '50% 50%'}`} />
+      <Hero hero={essay.data.hero} widths={[480, 720, 960]} sizes="(max-width: 860px) 100vw, 420px" alt="" />
     </a>
   )}
   <div class="card__body">

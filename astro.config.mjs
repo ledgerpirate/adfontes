@@ -8,7 +8,8 @@ export default defineConfig({
   site: 'https://adfontes.9xgrowth.workers.dev',
   output: 'static',
   trailingSlash: 'ignore',
-  adapter: cloudflare({ imageService: 'passthrough' }),
+  // 'compile' = images are resized and converted to WebP at build time.
+  adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({ filter: (page) => !page.includes('/kit/') && !page.includes('/search') }),
   ],

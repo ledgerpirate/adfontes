@@ -1,4 +1,5 @@
 ---
+import Hero from '../components/Hero.astro';
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
@@ -34,7 +35,7 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
 
   {lead && (
     <section class="lead" aria-label="Lead story">
-      <img class="lead__img" src={sized(lead.essay.data.hero.src, 2200)} alt="" style={`object-position:${lead.essay.data.hero.position ?? '50% 50%'}`} />
+      <Hero class="lead__img" hero={lead.essay.data.hero} widths={[800, 1280, 1920, 2560]} sizes="100vw" alt="" eager />
       <div class="wrap lead__in">
         <div class="lead__top">
           <a class="tag" href={`/topics/${lead.essay.data.topic}/`}><span class="glyph">{TOPICS[lead.essay.data.topic].glyph}</span>{TOPICS[lead.essay.data.topic].name}</a>
@@ -57,7 +58,7 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
           <a href={story(big)}>
             <h3>{big.essay.data.title}</h3>
             <p class="story__by">{big.writer.data.name}</p>
-            <div class="story__img"><img src={sized(big.essay.data.hero.src, 1400)} alt={big.essay.data.hero.alt} loading="lazy" style={`object-position:${big.essay.data.hero.position ?? '50% 50%'}`} /></div>
+            <div class="story__img"><Hero hero={big.essay.data.hero} widths={[600, 900, 1300]} sizes="(max-width: 1080px) 100vw, 640px" /></div>
           </a>
           <p class="story__dek">{big.essay.data.dek}</p>
         </article>
@@ -68,7 +69,7 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
             <a href={story(i)}>
               <h3>{i.essay.data.title}</h3>
               <p class="story__by">{i.writer.data.name}</p>
-              <div class="story__img"><img src={sized(i.essay.data.hero.src, 800)} alt={i.essay.data.hero.alt} loading="lazy" style={`object-position:${i.essay.data.hero.position ?? '50% 50%'}`} /></div>
+              <div class="story__img"><Hero hero={i.essay.data.hero} widths={[400, 640, 800]} sizes="(max-width: 600px) 100vw, 320px" /></div>
             </a>
           </article>
         ))}

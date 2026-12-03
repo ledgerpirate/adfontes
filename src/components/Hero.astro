@@ -1,0 +1,26 @@
+---
+// One image component for every essay image slot.
+// Self-hosted copy → responsive WebP <picture> built at compile time.
+// No copy yet → the original URL at a sensible width (temporary).
+import { Picture } from 'astro:assets';
+import type { Essay } from '../lib/content';
+import { sized } from '../lib/content';
+
+interface Props {
+  hero: Essay['data']['hero'];
+  widths: number[];
+  sizes: string;
+  alt?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { hero, widths, sizes, alt = hero.alt, class: cls, eager = false } = Astro.props;
+const style = `object-position:${hero.position ?? '50% 50%'}`;
+const loading = eager ? 'eager' : 'lazy';
+const fetchpriority = eager ? 'high' : undefined;
+---
+{hero.file ? (
+  <Picture src={hero.file} widths={widths} sizes={sizes} formats={['webp']} alt={alt} class={cls} style={style} loading={loading} fetchpriority={fetchpriority} decoding="async" quality={78} />
+) : (
+  <img src={sized(hero.src, widths[widths.length - 1])} alt={alt} class={cls} style={style} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+)}

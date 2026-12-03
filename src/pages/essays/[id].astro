@@ -1,4 +1,5 @@
 ---
+import Hero from '../../components/Hero.astro';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BookCover from '../../components/BookCover.astro';
@@ -58,7 +59,7 @@ const jsonld = {
     </header>
 
     <figure class="art-hero">
-      <img src={sized(d.hero.src, 2400)} alt={d.hero.alt} style={`object-position:${d.hero.position ?? '50% 50%'}`} />
+      <Hero hero={d.hero} widths={[800, 1280, 1920, 2560]} sizes="100vw" eager />
       <figcaption class="wrap">{d.hero.credit} / {d.hero.licence}</figcaption>
     </figure>
 

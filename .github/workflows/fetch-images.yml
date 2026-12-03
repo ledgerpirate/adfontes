@@ -1,0 +1,42 @@
+name: Fetch essay images
+
+# Saves our own copy of any essay hero image that is still only a remote URL.
+# Runs when essays change (or by hand from the Actions tab). Commits the images back to main;
+# that commit then deploys through Cloudflare as usual.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/essays/*.md'
+      - 'scripts/fetch-images.mjs'
+      - '.github/workflows/fetch-images.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-images
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download missing images
+        run: node scripts/fetch-images.mjs
+      - name: Commit images
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "adfontes-bot"
+            git config user.email "adfontes-bot@users.noreply.github.com"
+            git add src/content/essays
+            git commit -m "Self-host essay images"
+            git push
+          else
+            echo "Nothing to fetch."
+          fi

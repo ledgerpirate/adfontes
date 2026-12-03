@@ -4,13 +4,13 @@ import { z } from 'astro/zod';
 
 const topic = z.enum(['philosophy', 'history', 'politics', 'economics', 'literature', 'religion']);
 
-const image = z.object({
-  src: z.string(),
+const heroFields = {
+  src: z.string(), // original source URL (kept for the record)
   alt: z.string(),
   credit: z.string(), // e.g. "Thomas Cole / New-York Historical Society"
   licence: z.string(), // e.g. "Public domain"
   position: z.string().optional(), // CSS object-position for the crop
-});
+};
 
 const books = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/books' }),
@@ -35,7 +35,7 @@ const books = defineCollection({
 
 const essays = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/essays' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     dek: z.string(),
     writer: reference('writers'),
@@ -43,7 +43,8 @@ const essays = defineCollection({
     topic,
     issue: reference('issues'),
     pubDate: z.coerce.date(),
-    hero: image,
+    // `file` is our self-hosted copy (added by scripts/fetch-images.mjs); falls back to `src` until then.
+    hero: z.object({ ...heroFields, file: image().optional() }),
     order: z.number().default(99), // position in the issue
     further: z.array(z.object({ title: z.string(), author: z.string(), note: z.string().optional() })).default([]),
     corrections: z.array(z.object({ date: z.coerce.date(), text: z.string() })).default([]),
