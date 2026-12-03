@@ -29,7 +29,7 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
     <div class="wrap">
       <div class="mast__top">
         <button class="hdr__menu" data-menu-open aria-controls="sheet"><span class="hdr__burger"><span></span></span><span class="hdr__menu-label">Menu</span></button>
-        <a class="mast__issue" href={`/issues/${CURRENT_ISSUE}/`}>{issueLabel(issue.data.number)}, {issue.data.month}</a>
+        <a class="mast__issue" href={`/issues/${CURRENT_ISSUE}/`}>{issueLabel(issue.data.number)}</a>
         <a class="hdr__search" href="/search/" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a>
       </div>
       <div class="mast__plate">
