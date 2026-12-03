@@ -611,3 +611,7 @@ picture { display: contents; }
 @media (min-width: 861px) { .mast--home .mast__plate { padding-top: 14px; } }
 /* rule under the logo: full width, half the usual thickness */
 .mast--home .mast__plate { border-bottom: 3px solid var(--ink); }
+/* logo optically centred between the menu line and the rule */
+.mast--home .mast__plate { padding-bottom: 18px; }
+@media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: 12px; } }
+@media (min-width: 861px) { .mast--home .mast__plate { padding-bottom: 26px; } }
