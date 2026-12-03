@@ -597,9 +597,8 @@ picture { display: contents; }
 /* trimmed first screen */
 .mast__issue { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--muted); }
 .mast__issue:hover { color: var(--ink); }
-.mast--home .mast__plate { grid-template-columns: 1fr; justify-items: center; border-bottom: 0; padding-bottom: 12px; }
-.mast__nav { border-top: 1px solid var(--ink); column-gap: 8px; }
+.mast--home .mast__plate { grid-template-columns: 1fr; justify-items: center; padding-bottom: 12px; }
 .lead__kicker { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--on-dark); }
 .lead__source { align-items: center; }
 .lead__credit { font-size: var(--t-xs); letter-spacing: 0; text-transform: none; }
-@media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: 8px; } .mast__nav { justify-content: center; } }
+@media (max-width: 860px) { .mast--home .mast__plate { padding-bottom: 8px; } }
