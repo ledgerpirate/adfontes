@@ -1,5 +1,5 @@
 ---
-title: Dostoevsky's Argument Against Himself
+title: Dostoevsky’s Argument Against Himself
 dek: In The Brothers Karamazov, a believer gave the case against faith its most powerful voice — then spent a whole book trying to answer it.
 writer: the-editors
 book: the-brothers-karamazov

@@ -15,7 +15,7 @@ const essays = (await allFull()).filter((i) => i.book.id === book.id);
 const t = TOPICS[b.topic];
 const jsonld = { '@context': 'https://schema.org', '@type': 'Book', name: b.title, author: { '@type': 'Person', name: b.author }, inLanguage: b.language, ...(b.translator ? { translator: { '@type': 'Person', name: b.translator } } : {}) };
 ---
-<Base title={`${b.title} by ${b.author}`} description={`${b.title} by ${b.author} — the source, the edition we quote, and every AdFontes essay on it.`} jsonld={jsonld}>
+<Base title={`${b.title} by ${b.author}`} description={`${b.title} by ${b.author} — the source, the edition we quote, and every AdFontes essay on it.`} image={`/og/books/${book.id}.png`} jsonld={jsonld}>
   <header class="art-head" style={`--tint:${b.colour}`}>
     <div class="wrap">
       <div class="art-head__top">

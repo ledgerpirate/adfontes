@@ -32,7 +32,7 @@ const jsonld = {
   about: { '@type': 'Book', name: b.title, author: { '@type': 'Person', name: b.author } },
 };
 ---
-<Base title={d.title} description={d.dek} image={sized(d.hero.src, 1600)} type="article" jsonld={jsonld}>
+<Base title={d.title} description={d.dek} image={`/og/essays/${essay.id}.png`} type="article" jsonld={jsonld}>
   <div class="readbar" id="readbar" aria-hidden="true">
     <div class="wrap">
       <div class="readbar__l"><span class="readbar__mark">{SITE.wordmark}</span><span class="readbar__t">{d.title}</span></div>

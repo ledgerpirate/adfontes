@@ -1,5 +1,5 @@
 ---
-title: An Emperor's Notes to Himself
+title: An Emperor’s Notes to Himself
 dek: Marcus Aurelius never meant anyone to read the Meditations. That is exactly why they have outlasted almost everything else written by a ruler of Rome.
 writer: the-editors
 book: meditations

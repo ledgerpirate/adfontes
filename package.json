@@ -4,9 +4,10 @@
   "description": "AdFontes — essays from the books that matter",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/og.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "og": "node scripts/og.mjs"
   },
   "repository": {
     "type": "git",
@@ -27,11 +28,16 @@
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@fontsource/anton": "^5.3.0",
+    "@fontsource/hanken-grotesk": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
+    "satori": "^0.64.3",
     "simple-icons": "^16.39.0"
   },
   "devDependencies": {
+    "gray-matter": "^4.0.3",
     "wrangler": "^4.170.0"
   },
   "type": "module"
