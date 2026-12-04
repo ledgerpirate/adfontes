@@ -698,3 +698,21 @@ p, li, dd { text-wrap: pretty; }
   .prose h2 { padding-top: 16px; }
   .card h3, .card h4, .story h3, .toc__item h3, .shelf__item h3 { text-box: trim-start cap alphabetic; }
 }
+
+/* ---------- lead: head (kicker, headline, byline) and bottom (summary, book) as siblings ---------- */
+@media (min-width: 861px) {
+  .lead__kicker { margin-bottom: var(--s5); }
+  .lead__bottom { margin-top: 0; }
+}
+/* phone: magazine cover — painting fills the screen under the masthead,
+   headline set on it over a soft fade; summary and book follow on ink */
+@media (max-width: 860px) {
+  .lead { --cover: clamp(440px, calc(100svh - 250px), 620px); }
+  .lead__img { position: absolute; top: 0; left: 0; width: 100%; height: var(--cover); aspect-ratio: auto; object-fit: cover; object-position: var(--pos-phone) !important; }
+  .lead::after { display: block; inset: 0 0 auto 0; height: var(--cover);
+    background: linear-gradient(180deg, rgb(var(--scrim) / 0) 35%, rgb(var(--scrim) / .55) 62%, rgb(var(--scrim) / .94) 100%); }
+  .lead__in { padding-top: 0; gap: var(--s4); }
+  .lead__head { min-height: var(--cover); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--s3); }
+  .lead__kicker { margin-bottom: var(--s3); }
+  .lead__bottom { margin-top: 0; }
+}

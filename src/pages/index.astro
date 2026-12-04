@@ -48,18 +48,18 @@ const story = (i: Full) => `/essays/${i.essay.id}/`;
     <section class="lead" aria-label="Lead story">
       <Hero class="lead__img" hero={lead.essay.data.hero} widths={[640, 1024, 1600, 2048]} sizes="100vw" alt="" eager />
       <div class="wrap lead__in">
-        <p class="lead__kicker"><a href={`/topics/${lead.essay.data.topic}/`}>{TOPICS[lead.essay.data.topic].name}</a></p>
-        <div>
+        <div class="lead__head">
+          <p class="lead__kicker"><a href={`/topics/${lead.essay.data.topic}/`}>{TOPICS[lead.essay.data.topic].name}</a></p>
           <h2><a href={story(lead)}>{lead.essay.data.title}</a></h2>
           <p class="lead__by">{lead.writer.data.name}</p>
-          <div class="lead__bottom">
+        </div>
+        <div class="lead__bottom">
           <p class="lead__dek">{lead.essay.data.dek}</p>
           <div class="lead__source">
             <a class="lead__cover" href={`/books/${lead.book.id}/`} aria-hidden="true" tabindex="-1"><BookCover book={lead.book} /></a>
             <div>
               <p class="lead__on"><a href={`/books/${lead.book.id}/`}><i>{lead.book.data.title}</i></a><br />{lead.book.data.author}{lead.book.data.translator && `, tr. ${lead.book.data.translator}`}</p>
             </div>
-          </div>
           </div>
         </div>
         <p class="lead__credit">{lead.essay.data.hero.credit} / {lead.essay.data.hero.licence}</p>

@@ -10,6 +10,7 @@ const heroFields = {
   credit: z.string(), // e.g. "Thomas Cole / New-York Historical Society"
   licence: z.string(), // e.g. "Public domain"
   position: z.string().optional(), // CSS object-position for the crop
+  positionPhone: z.string().optional(), // crop focus on the phone cover (homepage lead), e.g. "80% 50%"
 };
 
 const books = defineCollection({

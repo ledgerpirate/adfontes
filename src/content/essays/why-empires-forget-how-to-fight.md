@@ -14,6 +14,7 @@ hero:
   credit: "Thomas Cole, The Course of Empire: Destruction, 1836 / New-York Historical Society"
   licence: "Public domain"
   position: "50% 40%"
+  positionPhone: "80% 45%"
 further:
   - title: "Ibn Khaldun: An Intellectual Biography"
     author: "Robert Irwin"

@@ -15,7 +15,7 @@ interface Props {
   eager?: boolean;
 }
 const { hero, widths, sizes, alt = hero.alt, class: cls, eager = false } = Astro.props;
-const style = `object-position:${hero.position ?? '50% 50%'}`;
+const style = `object-position:${hero.position ?? '50% 50%'};--pos-phone:${hero.positionPhone ?? hero.position ?? '50% 50%'}`;
 const loading = eager ? 'eager' : 'lazy';
 const fetchpriority = eager ? 'high' : undefined;
 ---
