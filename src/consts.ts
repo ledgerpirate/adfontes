@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'AdFontes',
   wordmark: 'ADFONTES',
-  tagline: 'Back to the sources.',
+  tagline: 'To the sources.',
   description:
     'AdFontes is a review of ideas. Every essay begins with one book — read closely, quoted honestly, and argued with.',
   publisher: 'AdFontes', // e.g. "Published by the … Foundation" — set when decided

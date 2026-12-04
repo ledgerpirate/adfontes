@@ -54,7 +54,7 @@ async function render({ kicker, title, sub, book }) {
         sub ? h('div', { fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: 30, color: C.muted, marginTop: 24 }, sub) : null,
         h('div', { alignItems: 'center', gap: 14, marginTop: 36 },
           h('div', { width: 46, height: 46, borderRadius: 23, background: C.rubric, color: C.paper, alignItems: 'center', justifyContent: 'center', fontFamily: 'Anton', fontSize: 18 }, 'AF'),
-          h('div', { fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: 24 }, 'Back to the sources.'))),
+          h('div', { fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: 24 }, 'To the sources.'))),
       book ? cover(book) : null));
   const svg = await satori(tree, { width: 1200, height: 630, fonts: FONTS });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
